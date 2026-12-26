@@ -51,3 +51,7 @@ Kho này không chứa các thành phần dưới đây; chúng được tải k
 [Manim Community](https://github.com/ManimCommunity/manim) (MIT), [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (mã nguồn Apache-2.0; xem thêm điều khoản của mô hình giọng), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT), phông [Be Vietnam Pro](https://github.com/google/fonts/tree/main/ofl/bevietnampro) (OFL), biểu tượng [Twemoji](https://github.com/jdecked/twemoji) (CC-BY 4.0: video có dùng biểu tượng này thì nên ghi nguồn).
 
 Khi làm video từ tài liệu của người khác, hãy tôn trọng bản quyền của họ và ghi nguồn.
+
+## Giấy phép
+
+Mã và tài liệu trong kho này theo [giấy phép MIT](LICENSE). Các thành phần bên thứ ba ở trên theo giấy phép riêng của chúng.
