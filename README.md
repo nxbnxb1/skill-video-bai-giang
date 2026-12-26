@@ -17,7 +17,7 @@ Phần nặng (tạo giọng, dựng hình) chạy miễn phí trên Kaggle, nê
 **Claude Code:** chép thư mục `video-bai-giang/` vào `~/.claude/skills/`.
 
 ```bash
-git clone <địa chỉ kho này> && cp -R skill-video-bai-giang/video-bai-giang ~/.claude/skills/
+git clone https://github.com/nxbnxb1/skill-video-bai-giang.git && cp -R skill-video-bai-giang/video-bai-giang ~/.claude/skills/
 ```
 
 **Ứng dụng Claude:** nén thư mục `video-bai-giang/` rồi tải lên ở mục quản lý skill.
