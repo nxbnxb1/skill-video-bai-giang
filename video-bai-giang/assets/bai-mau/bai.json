@@ -1,0 +1,17 @@
+{
+ "ten": "bai-mau", "so": 0, "tieu_de": "Vì sao diện tích hình tròn bằng πr²?", "tieu_de_goc": "", "so_trang": 0,
+ "mau_ky_hieu": {"r": "XANH", "C": "CAM", "S": "HONG"},
+ "phan": [
+  {"ten": "Mở bài", "canh": ["s01"]},
+  {"ten": "Lập luận", "canh": ["s02", "s03", "s04"]},
+  {"ten": "Kiểm lại", "canh": ["s05", "s06"]}
+ ],
+ "canh": {
+  "s01": {"tieu": "Một công thức ai cũng thuộc", "goc": "", "tr": "", "loai": "goc", "nhan": "MỞ BÀI"},
+  "s02": {"tieu": "Số π là tỉ số nào?", "goc": "", "tr": "", "loai": "goc", "nhan": "NHẮC LẠI"},
+  "s03": {"tieu": "Cắt hình tròn rồi xếp lại", "goc": "", "tr": "", "loai": "goc", "nhan": "LẬP LUẬN"},
+  "s04": {"tieu": "Đọc hai cạnh của hình chữ nhật", "goc": "", "tr": "", "loai": "goc", "nhan": "LẬP LUẬN"},
+  "s05": {"tieu": "Thử bằng số: đa giác nội tiếp", "goc": "", "tr": "", "loai": "bosung"},
+  "s06": {"tieu": "Tự kiểm tra", "goc": "", "tr": "", "loai": "bosung"}
+ }
+}
