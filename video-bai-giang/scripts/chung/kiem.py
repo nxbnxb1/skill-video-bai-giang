@@ -55,5 +55,6 @@ print(f"{bj['ten']}: {len(canh)} cảnh, {n} câu, {tt} tiếng, ước {tong / 
 if ns > 3: goi.append(f"nhắc tới slide, tài liệu gốc {ns} lần (nên tối đa 3, vì góc hình đã có nhãn trang)")
 if canh and not any("?" in q["loi"] for q in K.get(canh[0], [])[:4]): goi.append(f"{canh[0]}: nên mở bài bằng một câu hỏi cụ thể trước khi giới thiệu các phần")
 if canh and not any(bj["canh"][m].get("loai") == "bosung" and any("?" in q["loi"] for q in K.get(m, [])) for m in canh[-3:]): goi.append("chưa thấy cảnh tự kiểm tra (bosung) ở cuối bài")
+if not os.path.exists(bai + "/mach.json"): goi.append("chưa có mach.json: chạy soat_mach.py và phat_am.py trước khi tạo giọng")
 print("\n".join("  - " + q for q in loi) or "Kịch bản đạt.")
 if goi: print("Gợi ý (xem lại, không bắt buộc):\n" + "\n".join("  · " + q for q in goi))

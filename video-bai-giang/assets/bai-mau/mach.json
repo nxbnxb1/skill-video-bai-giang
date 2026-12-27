@@ -1,0 +1,16 @@
+{
+ "cau_hoi_lon": "Vì sao diện tích hình tròn bằng π nhân bình phương bán kính?",
+ "nguoi_xem": {"da_biet": ["diện tích hình chữ nhật", "chu vi", "bán kính", "đường kính"], "lo_mo": ["số π", "giới hạn"], "chua_biet": ["vì sao công thức diện tích hình tròn đúng"]},
+ "nguon": {
+  "ARCH": {"loai": "giao-trinh", "ten": "The Works of Archimedes", "tac_gia": "Archimedes, T. L. Heath (biên soạn)", "nha": "Cambridge University Press", "nam": 1897, "url": "https://archive.org/details/worksofarchimede00arch", "da_doc": "Measurement of a Circle, mệnh đề 1"},
+  "OS": {"loai": "giao-trinh", "ten": "Calculus Volume 1", "tac_gia": "Gilbert Strang, Edwin Herman", "nha": "OpenStax", "nam": 2016, "isbn": "9781938168024", "url": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws", "da_doc": "mục 2.3, phần đa giác nội tiếp hình tròn"}
+ },
+ "y": [
+  {"ma": "hoi", "vai": "mo", "canh": ["s01"]},
+  {"ma": "pi", "vai": "y", "canh": ["s02"], "hoi": "Chu vi hình tròn tính từ bán kính thế nào?", "can": ["chu vi", "đường kính", "số π"], "khai_niem": [], "ket_luan": "Chu vi bằng hai lần số π nhân bán kính", "vi_sao": "Số π được định nghĩa là chu vi chia đường kính, nên nhân ngược lại là ra chu vi", "nguon": ["ARCH mệnh đề 1"]},
+  {"ma": "cat", "vai": "y", "canh": ["s03"], "hoi": "Làm sao đưa hình tròn về một hình đã biết tính?", "can": ["diện tích hình chữ nhật", "giới hạn"], "khai_niem": ["múi"], "ket_luan": "Cắt thật nhiều múi rồi xếp lại thì được gần đúng một hình chữ nhật", "vi_sao": "Cắt và xếp không đổi diện tích, còn múi càng nhỏ thì cung tròn ở mép càng gần đoạn thẳng", "nguon": ["OS mục 2.3"]},
+  {"ma": "dt", "vai": "dich", "canh": ["s04"], "hoi": "Hình chữ nhật đó có hai cạnh dài bao nhiêu?", "can": ["múi", "diện tích hình chữ nhật"], "tu_y": ["pi"], "ket_luan": "Diện tích hình tròn bằng nửa chu vi nhân bán kính", "vi_sao": "Chiều cao là bán kính, chiều dài gồm một nửa số cung nên bằng nửa chu vi", "nguon": ["ARCH mệnh đề 1"]},
+  {"ma": "so", "vai": "vidu", "canh": ["s05"], "can": ["số π"]},
+  {"ma": "kt", "vai": "ket", "canh": ["s06"]}
+ ]
+}

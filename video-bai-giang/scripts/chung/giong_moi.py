@@ -11,7 +11,7 @@ from kb import nap
 from uoc_moi import moc_tu, tieng
 
 SR, GIONG, TOC_DO, PHIEN = 48000, os.environ.get("GIONG") or CH["giong"], float(os.environ.get("TOC_DO") or CH["toc_do"]), "g3"
-VONG = int(os.environ.get("VONG", 3)); LAN_DAU = 2; NGUONG = .07
+VONG = int(os.environ.get("VONG", 3)); LAN_DAU = int(os.environ.get("LAN", 2)); LO = int(os.environ.get("LO", 0)); NGUONG = .07
 FF = os.environ.get("FFMPEG", "ffmpeg")
 
 
@@ -82,8 +82,10 @@ def cham_lai(x):
 
 def doc_lo(can, kho):
     """Đọc, chấm, canh từng từ cho một phần số câu, trên đúng một GPU (tiến trình con)."""
-    t0 = time.time(); import torch; from faster_whisper import WhisperModel; from vieneu import Vieneu
-    co = torch.cuda.is_available(); may = Vieneu(device="cuda" if co else "cpu", max_batch_size=24); print("bộ đọc sẵn sàng %.0fs, backend %s" % (time.time() - t0, may.backend), flush=True)
+    t0 = time.time(); from faster_whisper import WhisperModel; from vieneu import Vieneu
+    try: import torch; co = torch.cuda.is_available()
+    except ImportError: co = False                               # máy thường không cần torch
+    may = Vieneu(device="cuda" if co else "cpu", max_batch_size=24); print("bộ đọc sẵn sàng %.0fs, backend %s" % (time.time() - t0, may.backend), flush=True)
     tai = WhisperModel("large-v3", device="cuda", compute_type="float16") if co else WhisperModel("large-v3-turbo", device="cpu", compute_type="int8"); print("bộ nghe sẵn sàng %.0fs" % (time.time() - t0), flush=True)
     for c in can: c["tot"] = None
 
@@ -98,16 +100,6 @@ def doc_lo(can, kho):
         h = nghe(y); dich = [chuan(c["loi"])] + [chuan(w) for w in c["V"]]; loi = min(lech(q, chuan(h)) for q in dich)
         mong = max(tieng(v) / 4.1, .6); nhip = abs(np.log(max(len(y) / SR, .2) / mong))
         return c, loi + .4 * (d < .03) + .12 * max(0, nhip - .28), y, loi, h
-    for vong in range(VONG):
-        con = [c for c in can if c["tot"] is None or c["tot"]["diem"] > NGUONG]
-        if not con: break
-        viec = [(c, c["V"][(vong * LAN_DAU + k) % len(c["V"])]) for c in con for k in range(LAN_DAU if len(c["V"]) < 3 else 3)]
-        X = may.infer_batch([v.replace(SEP, " ") for _, v in viec], voice=GIONG, batch_size=24, apply_watermark=False) if hasattr(may, "infer_batch") else [may.infer(v.replace(SEP, " "), voice=GIONG) for _, v in viec]
-        if co: torch.cuda.empty_cache()
-        with ThreadPoolExecutor(2) as P: KQ = list(P.map(cham, [(c, v, x) for (c, v), x in zip(viec, X)]))
-        for (c, diem, y, loi, h), (_, v) in zip(KQ, viec):
-            if y is not None and (c["tot"] is None or diem < c["tot"]["diem"]): c["tot"] = dict(diem=float(diem), loi_=float(loi), nghe=h, v=v, x=y)
-        print("vòng %d: đọc %d bản, còn %d câu chưa đạt, %.0fs" % (vong + 1, len(viec), sum(c["tot"] is None or c["tot"]["diem"] > NGUONG for c in can), time.time() - t0), flush=True)
 
     def hoan_tat(c):
         q = c["tot"]; x = cham_lai(q.pop("x")); W = nghe(x, True)
@@ -125,7 +117,22 @@ def doc_lo(can, kho):
         for j in range(len(manh)):
             k = next((k for k, u in enumerate(chu) if u == j), None); cuoi = float(g[k]) if k is not None else cuoi; tu.append(round(cuoi, 3))
         q.update(tu=tu, dai=het); sf.write(f"{kho}/{c['ma']}.flac", x, SR); json.dump(q, open(f"{kho}/{c['ma']}.json", "w"), ensure_ascii=False)
-    with ThreadPoolExecutor(2) as P: list(P.map(hoan_tat, can))
+
+    tat_ca = can
+    for a_ in range(0, len(tat_ca), LO or len(tat_ca)):                # máy yếu: làm từng lô LO câu, xong lô nào lưu lô đó
+        can = tat_ca[a_:a_ + (LO or len(tat_ca))]
+        for vong in range(VONG):
+            con = [c for c in can if c["tot"] is None or c["tot"]["diem"] > NGUONG]
+            if not con: break
+            viec = [(c, c["V"][(vong * LAN_DAU + k) % len(c["V"])]) for c in con for k in range(LAN_DAU if len(c["V"]) < 3 or LAN_DAU < 2 else 3)]
+            X = may.infer_batch([v.replace(SEP, " ") for _, v in viec], voice=GIONG, batch_size=24, apply_watermark=False) if hasattr(may, "infer_batch") else [may.infer(v.replace(SEP, " "), voice=GIONG) for _, v in viec]
+            if co: torch.cuda.empty_cache()
+            with ThreadPoolExecutor(2) as P: KQ = list(P.map(cham, [(c, v, x) for (c, v), x in zip(viec, X)]))
+            for (c, diem, y, loi, h), (_, v) in zip(KQ, viec):
+                if y is not None and (c["tot"] is None or diem < c["tot"]["diem"]): c["tot"] = dict(diem=float(diem), loi_=float(loi), nghe=h, v=v, x=y)
+            print("vòng %d: đọc %d bản, còn %d câu chưa đạt, %.0fs" % (vong + 1, len(viec), sum(c["tot"] is None or c["tot"]["diem"] > NGUONG for c in can), time.time() - t0), flush=True)
+        with ThreadPoolExecutor(2) as P: list(P.map(hoan_tat, can))
+        print("đã lưu %d/%d câu, %.0fs" % (a_ + len(can), len(tat_ca), time.time() - t0), flush=True)
     print("đã canh từng từ, %.0fs" % (time.time() - t0), flush=True)
 
 
@@ -146,6 +153,7 @@ if __name__ == "__main__":
         if not co(c) and c["ma"] in CU:
             for e in (".flac", ".json"): shutil.copy(CU[c["ma"]] + e, kho)
     can = sorted([c for c in CAU.values() if not co(c)], key=lambda c: len(c["loi"]))
+    if os.environ.get("PHAN"): k_, n_ = map(int, os.environ["PHAN"].split("/")); can = can[k_::n_]          # PHAN=0/5: chỉ đọc phần thứ nhất trong năm phần, lượt dựng sẽ gộp lại
     print(f"{sum(len(L) for K in BAI.values() for L in K.values())} câu, {len(CAU)} câu khác nhau, dùng lại {len(CAU) - len(can)}, cần đọc {len(can)}", flush=True)
     if can:
         n = max(1, subprocess.run("nvidia-smi -L", shell=True, capture_output=True, text=True).stdout.count("GPU ")); n = min(n, len(can)); P = []
@@ -159,6 +167,7 @@ if __name__ == "__main__":
         hong = [i for i, p in enumerate(P) if p.wait()]
         if hong: sys.exit("tiến trình đọc hỏng:\n" + "\n".join(open(f"{RA}/loi{i}.log").read()[-3000:] for i in hong))
         for i in range(n): os.remove(f"{RA}/phan{i}.json"); os.remove(f"{RA}/loi{i}.log")
+    if os.environ.get("PHAN"): print("xong phần", os.environ["PHAN"], len(glob.glob(kho + "/*.json")), "câu", flush=True); sys.exit()
     for c in CAU.values(): c["tot"] = dict(json.load(open(f"{kho}/{c['ma']}.json")), x=sf.read(f"{kho}/{c['ma']}.flac", dtype="float32")[0])
     for b, K in BAI.items():
         tong, sai, bao = 0., [], []

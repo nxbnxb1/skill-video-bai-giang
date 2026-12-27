@@ -6,7 +6,7 @@ DOC = {
     "Hamilton": ("Ha-min-tơn", "Hamilton"), "Jacobi": ("Gia-cô-bi", "Jacobi"), "Bellman": ("Ben-man", "Bellman"), "Pontryagin": ("Pông-tria-ghin", "Pontryagin"), "Riccati": ("Ri-ca-ti", "Riccati"),
     "Lyapunov": ("Li-a-pu-nốp", "Lyapunov"), "Markov": ("Mác-cốp", "Markov"), "Isaacs": ("Ai-dắc", "Isaacs"), "Gauss": ("Gao", "Gauss"), "LaSalle": ("La-xan", "LaSalle"), "Zermelo": ("Xéc-mê-lô", "Zermelo"),
     "Nelder Mead": ("Nen-đơ Mít", "Nelder Mead"), "Karush, Kuhn, Tucker": ("Ka-rút, Kun, Tắc-cơ", "Karush, Kuhn, Tucker"), "Karush–Kuhn–Tucker": ("Ka-rút, Kun, Tắc-cơ", "Karush, Kuhn, Tucker"),
-    "Hermite–Simpson": ("Éc-mít Xim-sơn", "Hermite Simpson"), "Runge–Kutta": ("Run-ge Cút-ta", "Runge Kutta"), "Monte Carlo": ("Mông-tê Các-lô", "Monte Carlo"), "Rubik": ("Ru-bích", "Rubik"),
+    "Hermite–Simpson": ("Éc-mít Xim-sơn", "Hermite Simpson"), "Runge–Kutta": ("Rung-ơ Cút-ta", "Runge Kutta"), "Monte Carlo": ("Mông-tê Các-lô", "Monte Carlo"), "Rubik": ("Ru-bích", "Rubik"),
     "Craik": ("Crếch", "Craik"), "Schmidhuber": ("Smít-hu-bơ", "Schmidhuber"), "Kirk": ("Cớc", "Kirk"), "Stanford": ("Xten-phớt", "Stanford"),
     # viết tắt
     "KKT": "ca ca tê", "MPC": "em pê xê", "LQR": "eo quy rờ", "iLQR": "ai eo quy rờ", "DDP": "đê đê pê", "HJB": "hát di bê", "HJI": "hát di ai", "SCP": "ét xê pê", "MDP": "em đê pê", "OCP": "ô xê pê",
@@ -28,11 +28,11 @@ CHU.update({k.upper(): v for k, v in list(CHU.items())})
 CHU.update({"L": "eo", "alpha": "an-pha", "Alpha": "An-pha", "epsilon": "ép-xi-lon", "delta": "đen-ta", "Delta": "Đen-ta", "lambda": "lam-đa", "Lambda": "Lam-đa", "mu": "muy", "Mu": "Muy", "pi": "pi", "tau": "tao",
             "gamma": "ga-ma", "Gamma": "Ga-ma", "theta": "thê-ta", "beta": "bê-ta"})
 DOC.update({
-    "Runge Kutta": ("Run-ge Cút-ta", "Runge Kutta"), "Hermite Simpson": ("Éc-mít Xim-sơn", "Hermite Simpson"), "Bayes": ("Bây-ét", "Bayes"), "Dirac": ("Đi-rắc", "Dirac"), "Kalman": ("Can-man", "Kalman"), "Pythagore": ("Pi-ta-go", "Pythagore"),
+    "Runge Kutta": ("Rung-ơ Cút-ta", "Runge Kutta"), "Hermite Simpson": ("Éc-mít Xim-sơn", "Hermite Simpson"), "Bayes": ("Bây-ét", "Bayes"), "Dirac": ("Đi-rắc", "Dirac"), "Kalman": ("Can-man", "Kalman"), "Pythagore": ("Pi-ta-go", "Pythagore"),
     "NLL": "en eo eo", "MSE": "em ét e", "MLE": "em eo e", "CoV": "xê ô vê", "PG": "pê gờ", "GPI": "gờ pê i", "CEM": "xê e em", "PMP": "pê em pê", "IDM": "i đê em", "VLA": "vê eo a", "SGD": "ét gờ đê", "IL": "i eo", "RLHF": "a eo hát ép",
     "GRPO": "gờ rờ pê ô", "NLOP": "en eo ô pê", "LOCP": "eo ô xê pê", "BVP": "bê vê pê", "PDE": "pê đê e", "ODE": "ô đê e", "NOC": "en ô xê", "SOC": "ét ô xê", "MoT": "em ô tê", "LLM": "eo eo em", "i.i.d.": "i i đê", "AI": "ây ai", "CNN": "xê en en",
 })
 DOC.update({"GDP": "gờ đê pê", "CPI": "xê pê i", "USD": "u ét đê", "WTO": "vê kép tê ô", "DNA": "đê en a", "RNA": "rờ en a", "ADN": "a đê en", "ARN": "a rờ en", "VAT": "vê a tê", "pH": "pê hát"})
-DOC.update({k: tuple(v) if isinstance(v, list) else v for k, v in CH["cach_doc"].items()})
+DOC.update({k: tuple(v) if isinstance(v, list) else v for k, v in list(CH["phat_am"].items()) + list(CH["cach_doc"].items())})
 for _k, _v in list(DOC.items()):                       # chữ mượn đứng đầu câu cũng phải đọc đúng
     if _k[:1].islower(): DOC.setdefault(_k[0].upper() + _k[1:], tuple(q[0].upper() + q[1:] for q in _v) if isinstance(_v, tuple) else _v[0].upper() + _v[1:])

@@ -28,7 +28,7 @@ K = {
 
 ## 2. bai.json
 
-Khuôn có sẵn ở `assets/bai-mau/bai.json`. `ten`: tên tệp video (`bai01` thành `video/bai01.mp4`). `phan`: 4–7 phần (video dưới 5 phút: 2–3 phần), mỗi phần liệt kê cảnh. Mỗi cảnh 4–11 câu. `canh`: đúng thứ tự chiếu, mỗi cảnh có `tieu` (tiếng Việt, ngắn), `goc` (tiêu đề nguyên gốc trong tài liệu, để trống nếu không có), `tr` (trang, dạng "9" hoặc "9–10"; để trống nếu không bám theo trang), `nhan` (nhãn góc hình tự đặt, không bắt buộc), `loai`: `goc` hoặc `bosung`. Bài không có tài liệu gốc thì mạch chính vẫn là `goc`, `tr` để trống và tự đặt `nhan` ("MỞ BÀI", "LẬP LUẬN"...); chỉ ví dụ thêm và phần tự kiểm tra là `bosung`. **Mọi trang có nội dung phải thuộc ít nhất một cảnh `goc`.** Cảnh `bosung` đứng sau cảnh gốc mà nó bổ sung, và nền tự đổi màu kem. `so_trang`: số trang tài liệu gốc, đặt 0 nếu bài không giảng theo trang (khi đó bộ kiểm bỏ qua phần sót trang). `mau_ky_hieu`: màu ký hiệu riêng của bài.
+Khuôn có sẵn ở `assets/bai-mau/bai.json`. `ten`: tên tệp video, theo nội dung (`bode-nyquist` thành `video/bode-nyquist.mp4`). `phan`: 4–7 phần (video dưới 5 phút: 2–3 phần), mỗi phần liệt kê cảnh. Mỗi cảnh 4–11 câu. `canh`: đúng thứ tự chiếu, mỗi cảnh có `tieu` (tiếng Việt, ngắn), `goc` (tiêu đề nguyên gốc trong tài liệu, để trống nếu không có), `tr` (trang, dạng "9" hoặc "9–10"; để trống nếu không bám theo trang), `nhan` (nhãn góc hình tự đặt, không bắt buộc), `loai`: `goc` hoặc `bosung`. Bài không có tài liệu gốc thì mạch chính vẫn là `goc`, `tr` để trống và tự đặt `nhan` ("MỞ BÀI", "LẬP LUẬN"...); chỉ ví dụ thêm và phần tự kiểm tra là `bosung`. **Mọi trang có nội dung phải thuộc ít nhất một cảnh `goc`.** Cảnh `bosung` đứng sau cảnh gốc mà nó bổ sung, và nền tự đổi màu kem. `so_trang`: số trang tài liệu gốc, đặt 0 nếu bài không giảng theo trang (khi đó bộ kiểm bỏ qua phần sót trang). `mau_ky_hieu`: màu ký hiệu riêng của bài.
 
 ## 3. Vẽ hình ngay trong lời: `ve=[...]`
 
@@ -158,7 +158,7 @@ class S(Canh):
 3. Nhãn không nằm trên đường nét. Đặt nhãn ở phía trống, cách ít nhất .12.
 4. Tối đa khoảng 7 dòng một trang; nhiều hơn thì `bv.trang_moi`.
 5. Mỗi cảnh chỉ một ý hình chính, vẽ cho to, nét dày (`day=6–8`), ít vạch chia.
-6. Hình của tài liệu gốc thì vẽ lại cùng ý và cùng số liệu, không chép ảnh.
+6. Hình của tài liệu gốc thì vẽ lại cùng ý và cùng số liệu. Được phép dùng nguyên hình thì để ảnh PNG trong `bNN/anh/`, mở bằng `ImageMobject`, ghi nguồn dưới hình; chữ trong ảnh nhỏ thì cắt phóng to từng phần. Tổng dung lượng ảnh nên dưới 500 KB: ảnh gửi kèm trong notebook, mà Kaggle từ chối notebook quá khoảng 1 MB (giảm còn 24–64 màu là gọn hẳn).
 7. Mỗi bài dài có ít nhất 5 cảnh hình lớn, chi tiết, có vật thật chuyển động hoặc mô phỏng, để người mới "thấy" được khái niệm chứ không chỉ đọc công thức và trục số.
 8. Vật chuyển động và đồ thị phải lấy từ tính toán thật (numpy/scipy), không vẽ áng chừng. Đồ thị sai là dạy sai.
 

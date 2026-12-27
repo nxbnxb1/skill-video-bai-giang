@@ -4,13 +4,17 @@ Skill cho Claude: biến slide, PDF, giáo trình hoặc một chủ đề bất
 
 Phần nặng (tạo giọng, dựng hình) chạy miễn phí trên Kaggle, nên máy yếu vẫn dùng được.
 
+Giao yêu cầu một lần, skill tự làm tới khi có video: hỏng thì tự sửa, đứt mạng thì tự nối lại, chỉ hỏi khi cần bạn đăng nhập hoặc quyết định.
+
 ## Skill làm gì
 
-1. Đọc tài liệu, lập dàn ý từng cảnh, bám đúng thứ tự bài gốc; phần giảng thêm có nhãn riêng.
-2. Viết lời giảng kèm lệnh vẽ. Bộ kiểm báo câu quá dài, trang bị sót, mốc sai.
-3. Dựng thử hình. Máy dò báo chữ đè, chữ nhỏ, màn hình trống, hoạt hình trễ.
-4. Tạo giọng: mỗi câu đọc vài bản, máy nghe lại và giữ bản rõ nhất, canh thời điểm từng từ.
-5. Ghép video, rồi cho máy nghe lại từng cảnh để chắc tiếng khớp hình.
+1. Đọc tài liệu, tìm thêm nguồn chính thống (giáo trình, bài báo bình duyệt, tiêu chuẩn), kiểm DOI, ISBN xem tài liệu có thật không.
+2. Lập mạch suy luận quanh một câu hỏi lớn. Bộ soát báo khái niệm dùng trước khi giảng, phần lạc khỏi câu hỏi, bài quá dày.
+3. Viết lời giảng kèm lệnh vẽ. Bộ kiểm báo câu quá dài, trang bị sót, mốc sai.
+4. Dựng thử hình. Máy dò báo chữ đè, chữ nhỏ, màn hình trống, hoạt hình trễ.
+5. Tra phiên âm mọi tên riêng, thuật ngữ nước ngoài (từ không tra được thì đọc như bình thường); cho một "người nghe thử" chỉ có lời giảng tìm chỗ khó hiểu, chỗ chán.
+6. Tạo giọng (GPU, hoặc 5 máy CPU song song): mỗi câu đọc vài bản, máy nghe lại và giữ bản rõ nhất, canh thời điểm từng từ.
+7. Ghép video, rồi cho máy nghe lại từng cảnh để chắc tiếng khớp hình.
 
 ## Cài
 
@@ -36,7 +40,7 @@ Lần đầu, skill dựng một gói môi trường trên tài khoản Kaggle c
 ```
 video-bai-giang/
 ├── SKILL.md            quy trình
-├── references/         cách soạn lời, lệnh vẽ, Kaggle, cách soát bài
+├── references/         mạch suy luận và nguồn, cách soạn lời, phát âm, lệnh vẽ, Kaggle, cách soát bài
 ├── assets/bai-mau/     bài mẫu ngắn: vì sao diện tích hình tròn bằng πr²
 └── scripts/
     ├── tao_du_an.py    tạo dự án, thêm bài

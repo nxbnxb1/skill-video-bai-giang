@@ -26,11 +26,26 @@ print("môi trường sẵn sàng sau %.0fs" % (time.time() - t0), flush=True)
 '''
 
 
+def soat_truoc(bai):
+    """Chặn lượt tạo giọng khi bài chưa qua bước tra phát âm, soát mạch và nguồn: sửa lời sau khi có giọng thì phải đọc lại. Bỏ qua bằng --bo-qua-soat."""
+    if "--bo-qua-soat" in sys.argv: return
+    hong = []
+    for b in bai:
+        for t in ("kiem.py", "phat_am.py", "soat_mach.py"):
+            chay = lambda *a: subprocess.run([sys.executable, "-B", f"{GOC}/chung/{t}", f"{DU_AN}/{b}", *a], capture_output=True, text=True)
+            r = chay()
+            if t == "phat_am.py" and r.returncode and "chưa tra" in r.stdout: r = chay("--tra")          # tự tra; từ nào không có phiên âm thì đọc như bình thường
+            ra = r.stdout + r.stderr[-800:]
+            if r.returncode or t == "kiem.py" and "Kịch bản đạt." not in ra: hong.append(f"== {b}, {t}:\n{ra[-2500:]}")
+    if hong: sys.exit("Chưa tạo giọng vì bài chưa qua các bước soát:\n" + "\n".join(hong))
+
+
 def goi_ma(bai, them=()):
     """Nén mã chung và mã các bài thành chuỗi để nhúng vào notebook."""
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.write(DU_AN + "/cau-hinh.json", "cau-hinh.json")
+        if os.path.exists(DU_AN + "/phat-am.json"): z.write(DU_AN + "/phat-am.json", "phat-am.json")
         for g, d in [(GOC, "chung")] + [(DU_AN, b) for b in bai]:
             if not os.path.isdir(f"{g}/{d}"): sys.exit(f"không thấy thư mục {g}/{d}")
             for r, _, fs in os.walk(f"{g}/{d}"):
@@ -52,7 +67,16 @@ def kg(*a, gio=150):
     except subprocess.TimeoutExpired: return subprocess.CompletedProcess(a, 1, "", "timed out")
 
 
-def day(ten, o, nguon=(), gpu=False, cho=40, im=False, nho_gpu=True):
+def day(ten, *a, **k):
+    """Đẩy một lượt và ghi lại là đã đẩy, để đứt giữa chừng thì biết nên nối lại hay gửi mới."""
+    m = _day(ten, *a, **k); open(f"{S}/day/{ten}/da-day.txt", "w").write(m); return m
+
+
+def da_day(ten):
+    f = f"{S}/day/{ten}/da-day.txt"; return os.path.exists(f) and open(f).read() == ma_cu(ten)
+
+
+def _day(ten, o, nguon=(), gpu=False, cho=40, im=False, nho_gpu=True):
     """Đẩy notebook gồm các ô mã `o`. Hết chỗ chạy thì đợi rồi thử lại (tối đa `cho` lần, mỗi lần 45 giây). Trả về mã lần chạy."""
     ma_chay = uuid.uuid4().hex[:12]
     o = list(o) + [f'open("/kaggle/working/lan_chay.txt", "w").write("{ma_chay}"); print("HET", "%.0fs" % (time.time() - t0))']
@@ -60,6 +84,8 @@ def day(ten, o, nguon=(), gpu=False, cho=40, im=False, nho_gpu=True):
     nb = dict(cells=[dict(cell_type="code", metadata={"trusted": True}, execution_count=None, outputs=[], source=q.strip().splitlines(keepends=True), id=f"o{i}") for i, q in enumerate(o)],
               nbformat=4, nbformat_minor=5, metadata=dict(kernelspec=dict(display_name="Python 3", language="python", name="python3"), language_info=dict(name="python")))
     D = f"{S}/day/{ten}"; os.makedirs(D, exist_ok=True); json.dump(nb, open(D + "/nb.ipynb", "w"), ensure_ascii=False)
+    nang = os.path.getsize(D + "/nb.ipynb") / 1e6
+    if nang > .98: sys.exit(f"notebook nặng {nang:.2f} MB, Kaggle chỉ nhận khoảng 1 MB: thu nhỏ ảnh trong thư mục bài (giảm số màu, giảm cỡ)")
     json.dump(dict(id=f"{TK}/{ten}", title=ten.replace("-", " "), code_file="nb.ipynb", language="python", kernel_type="notebook", is_private=True, enable_gpu=gpu, enable_internet=True,
                    dataset_sources=[], competition_sources=[], kernel_sources=list(nguon), model_sources=[]), open(D + "/kernel-metadata.json", "w"))
     for lan in range(cho):
@@ -98,10 +124,11 @@ def nhat_ky(ten, duoi=3500):
 
 def lay(ten, ma_chay, dich, mau, han=3600, nhip=12):
     """Đợi lần chạy `ma_chay` xong rồi tải các tệp khớp biểu thức `mau` về `dich`."""
-    os.makedirs(dich, exist_ok=True); t = time.time()
-    while time.time() - t < han:
-        time.sleep(nhip)
-        s = kg("kernels", "status", f"{TK}/{ten}").stdout
+    os.makedirs(dich, exist_ok=True); da, moc = 0., time.time()
+    while da < han:
+        time.sleep(nhip); da += min(time.time() - moc, 300); moc = time.time()          # máy ngủ thì không tính vào hạn đợi
+        q = kg("kernels", "status", f"{TK}/{ten}"); s = q.stdout
+        if "ModuleNotFoundError" in s + q.stderr: raise RuntimeError("công cụ Kaggle trên máy bị hỏng, cần cài lại:\n" + (s + q.stderr)[-300:])          # đừng đợi mù
         if "ERROR" in s or "CANCEL" in s:
             time.sleep(6)
             s = kg("kernels", "status", f"{TK}/{ten}").stdout
@@ -111,6 +138,5 @@ def lay(ten, ma_chay, dich, mau, han=3600, nhip=12):
             if os.path.exists(f): os.remove(f)
             kg("kernels", "output", f"{TK}/{ten}", "-p", dich, "-o", "--file-pattern", r"^(lan_chay\.txt)$")
             if os.path.exists(f) and open(f).read().strip() == ma_chay:
-                if mau: subprocess.run([sys.executable, "-B", G + "/tai.py", f"{TK}/{ten}", dich, mau], check=True)          # tải tiếp được khi mạng chậm, máy ngủ
-                return dich
+                if not mau or not subprocess.run([sys.executable, "-B", G + "/tai.py", f"{TK}/{ten}", dich, mau]).returncode: return dich          # tải tiếp được khi mạng chậm, máy ngủ; hỏng thì vòng sau tải lại
     raise RuntimeError(f"quá hạn đợi {ten}")

@@ -20,10 +20,14 @@ Mọi notebook tạo ra đều **riêng tư**, tên bắt đầu bằng `tien_to
 |---|---|---|
 | Xem thử hình | `python <skill>/scripts/kaggle/xem.py b01` hoặc thêm `s04 s05` | CPU |
 | Tạo giọng | `python <skill>/scripts/kaggle/giong.py giong-b01 b01` | GPU |
+| **Cả bài, một mạch tới video** | `python <skill>/scripts/kaggle/tu_chay.py b01` | 5 máy CPU |
+| Tạo giọng không cần GPU, 5 phần song song | `python <skill>/scripts/kaggle/giong.py giong-b01 b01 --cpu --song-song 5` | 5 máy CPU |
+| Gộp 5 phần giọng và dựng video | `python <skill>/scripts/kaggle/dung_phan.py b01 giong-b01 5` | CPU |
 | Dựng video từ giọng có sẵn | `python <skill>/scripts/kaggle/me.py me-b01 b01=giong-b01` | CPU |
 | Làm giọng và dựng trong một lượt, nhiều bài | `python <skill>/scripts/kaggle/me.py me-1 b01 b02 b03` | GPU |
 | Sửa vài câu, giữ giọng các câu cũ | `python <skill>/scripts/kaggle/me.py va-b01 b01+me-1` | GPU |
 
+- Trước khi tạo giọng, lệnh tự chạy `kiem.py`, `phat_am.py`, `soat_mach.py` và dừng nếu chưa đạt. `--bo-qua-soat` để bỏ qua, chỉ dùng khi thử kỹ thuật.
 - `--theo` nối lại một lượt đã đẩy (mất mạng, tắt máy giữa chừng) mà không đẩy lại.
 - Tên lượt đặt mới cho mỗi lần làm: trùng tên thì ghi đè notebook cũ, mất giọng đang nằm trong đó.
 - Giọng nằm lại trên Kaggle, trong notebook của lượt đó. Còn muốn sửa bài thì đừng xóa notebook. Nên giữ một bảng "bài nào, lượt giọng nào" trong dự án.
@@ -40,7 +44,7 @@ Mọi notebook tạo ra đều **riêng tư**, tên bắt đầu bằng `tien_to
 |---|---|---|
 | "Maximum ... session" | hết chỗ chạy cùng lúc | lệnh tự đợi; gộp nhiều bài vào một lượt `me.py` |
 | 429, "rate limited" | đẩy quá nhiều lần trong một giờ | đẩy thưa ra, gộp nhiều cảnh vào một lượt `xem.py`; đừng thử lại liên tục |
-| QUEUED rất lâu | Kaggle đang thiếu GPU | chờ; lượt vẫn giữ chỗ dù tắt máy |
+| QUEUED rất lâu | Kaggle đang thiếu GPU | chờ (lượt vẫn giữ chỗ dù tắt máy), hoặc chuyển sang `--cpu --song-song 5` |
 | "không thấy gói môi trường" | chưa chạy `moi_truong.py`, hoặc sai `moi_truong` | dựng gói rồi chạy lại |
 | Tải về đứng im | mạng yếu hoặc máy ngủ | chạy lại với `--theo`, phần đã tải được giữ |
 | Có cảnh HỎNG | lỗi trong `ve` hoặc `hinh.py` | sửa theo thông báo, `xem.py` riêng cảnh đó, rồi dựng lại |

@@ -2,7 +2,9 @@
 
 Đọc tệp này trước khi viết câu đầu tiên. Các quy định ở đây rút ra từ phản hồi thật của người học khi xem một loạt video dài: "càng về sau càng ngắn, cụt lủn, xem quá khó hiểu", "giọng đọc chán, không ngắt nghỉ", "hình bị đè". Hiểu lý do thì sẽ biết lúc nào nên linh hoạt.
 
-Mục lục: 1. Người xem · 2. Bám tài liệu gốc · 3. Nhịp giảng một ý · 4. Độ dài · 5. Câu chữ cho tai nghe · 6. Bài học từ người nghe thử · 7. Mở và kết
+Phải có `mach.json` đạt trước khi viết (`mach-va-nguon.md`): lời giảng là phần diễn đạt của chuỗi suy luận trong đó.
+
+Mục lục: 1. Người xem · 2. Bám tài liệu gốc · 3. Nhịp giảng một ý · 4. Độ dài · 5. Câu chữ cho tai nghe · 6. Bài học từ người nghe thử · 7. Để không chán · 8. Mở và kết
 
 ## 1. Người xem
 
@@ -17,11 +19,11 @@ Khi người dùng đưa slide, giáo trình, bài báo hoặc trang khóa học
 1. Đi đúng thứ tự của tài liệu. Trang nào có nội dung cũng được giảng: định nghĩa, giả thiết, công thức, bước chứng minh, ví dụ, ý của hình.
 2. Bài gốc nói trước, phần mình thêm nói sau, trong cảnh `loai: "bosung"` riêng. Người học cần biết đâu là lời thầy, đâu là lời giảng thêm.
 3. Ví dụ của họ giảng trước, đúng số của họ.
-4. Hình của họ thì vẽ lại cùng ý, không chép ảnh (vừa nét hơn, vừa tránh vấn đề bản quyền).
+4. Hình của họ thì vẽ lại cùng ý (nét hơn, chuyển động được, tránh vấn đề bản quyền). Chỉ dùng nguyên hình khi tài liệu cho phép (nhiều bài báo ghi điều kiện ngay trang đầu) hoặc là hình của chính người dùng; khi đó ghi nguồn ngay trên hình và khoanh đúng chỗ đang nói tới.
 5. Thuật ngữ mới nói tiếng Việt trước, kèm từ gốc ở lần đầu, vì lát nữa người học sẽ gặp từ gốc.
 6. Tài liệu in sai thì giảng cái đúng và nói rõ một câu là bản gốc ghi khác.
 
-Khi chỉ có một chủ đề, không có tài liệu: tra ít nhất hai, ba nguồn đáng tin (giáo trình, bài giảng đại học), chốt quy ước ký hiệu, rồi lập dàn ý trước khi viết. Các nguồn dùng quy ước khác nhau thì nói rõ trong bài. Ghi lại nguồn để báo người dùng. Đặt `so_trang` bằng 0.
+Khi chỉ có một chủ đề, không có tài liệu: tìm ít nhất hai nguồn hạng A độc lập (giáo trình có nhà xuất bản, bài báo bình duyệt; xem `mach-va-nguon.md`), chốt quy ước ký hiệu, rồi lập dàn ý trước khi viết. Các nguồn dùng quy ước khác nhau thì nói rõ trong bài. Ghi lại nguồn để báo người dùng. Đặt `so_trang` bằng 0.
 
 Diễn đạt bằng lời của mình; không đọc nguyên văn các đoạn dài của tài liệu có bản quyền.
 
@@ -30,7 +32,7 @@ Diễn đạt bằng lời của mình; không đọc nguyên văn các đoạn 
 1. **Hỏi**: ý này trả lời câu hỏi gì, vì sao tới đây lại cần nó.
 2. **Nói đủ**: phát biểu trọn nội dung bằng lời thường.
 3. **Đọc công thức** (nếu có): từng ký hiệu là cái gì (một số, một véc tơ, một hàm), phần nào quan trọng.
-4. **Vì sao**: từng bước biến đổi, mỗi bước nói *làm gì* và *vì sao được phép làm*. Tài liệu nhảy bước thì điền cho đủ.
+4. **Vì sao** (chép ý từ `vi_sao`, `gia_thiet`): từng bước biến đổi, mỗi bước nói *làm gì* và *vì sao được phép làm*. Tài liệu nhảy bước thì điền cho đủ.
 5. **Chốt**: một câu không ký hiệu.
 6. **Thử bằng số** *(bổ sung)*: ví dụ nhỏ, số tròn, kết quả đã kiểm bằng máy.
 7. **Hình dung** *(bổ sung)*: hình ảnh đời thường khớp thật sự với khái niệm.
@@ -83,7 +85,18 @@ Không phải ý nào cũng đủ tám nhịp, nhưng nhịp 2 không nên bỏ,
 12. Nhãn trung thực: tài liệu chỉ ghi đáp án thì lời giải từng bước thuộc cảnh bổ sung.
 13. Nói với người học, đừng nói về tài liệu: cả bài nhắc chữ "slide" không quá ba lần.
 
-## 7. Mở và kết
+## 7. Để không chán
+
+Chán hiếm khi vì thiếu câu hỏi hay thiếu hình động. Nguyên nhân hay gặp, xếp theo mức nặng:
+
+1. **Không biết đang đi đâu.** Mỗi phần phải lấp đúng chỗ thiếu mà phần trước vừa để lộ. Đầu cảnh nói được "vừa có gì, còn vướng gì".
+2. **Đặt tên quá nhiều.** Chỉ đặt tên cho thứ sẽ dùng lại. Dùng một lần thì tả bằng lời. Không lặp mẫu câu "..., tiếng Anh là ..." ở mọi cảnh; tên tiếng Anh ít quan trọng để trên hình là đủ.
+3. **Kể kết quả, không kể chỗ vướng.** Cho thấy cách hiển nhiên hỏng thế nào, rồi mới đưa cách đúng.
+4. **Liệt kê ngang hàng.** Bốn ví dụ cùng kiểu thì giữ một ví dụ làm kỹ, ba cái còn lại vào bảng.
+5. **Con số vô nghĩa.** Mỗi con số nói xong phải cho biết lớn hay nhỏ so với cái gì.
+6. **Hình không đổi cách nhìn.** Cả bài chữ bên trái, đồ thị bên phải thì mắt mỏi. Đổi bố cục khi đổi ý, và để hình tự làm một việc mà lời không nói thay được.
+
+## 8. Mở và kết
 
 - Mở: câu hỏi, rồi bài đi qua mấy phần. Đầu mỗi phần có một câu chuyển: vừa có gì, giờ cần gì.
 - Kết: tóm tắt đúng các phần đã báo, 1–3 câu tự kiểm tra kèm đáp án (ít nhất một câu bắt vận dụng ý chính của bài), một câu dẫn sang bài sau nếu có.

@@ -32,3 +32,7 @@ DU_AN = _tim()
 CH = dict(MAC_DINH)
 if DU_AN and os.path.exists(DU_AN + "/cau-hinh.json"):
     CH.update(json.load(open(DU_AN + "/cau-hinh.json", encoding="utf-8")))
+_san = os.path.join(os.path.dirname(os.path.abspath(__file__)), "phat_am_san.json")
+CH["phat_am"] = {k: v["doc"] for k, v in json.load(open(_san, encoding="utf-8")).items()}              # cách đọc đã tra nguồn, xem references/phat-am.md
+if DU_AN and os.path.exists(DU_AN + "/phat-am.json"):
+    CH["phat_am"].update({k: v["doc"] for k, v in json.load(open(DU_AN + "/phat-am.json", encoding="utf-8")).items() if v.get("doc")})

@@ -10,10 +10,11 @@ Hai lượt: trước khi tạo giọng (nội dung, hình), và trước khi b�
 - Mọi chữ "luôn", "chỉ khi", "tối ưu", "duy nhất": có đúng không, hay chỉ đúng trong trường hợp đang xét?
 - Điều gì không kiểm được thì ghi lại để báo người dùng.
 
-**Dễ hiểu.** Đọc chỉ phần lời, từ đầu tới cuối, trong vai người xem đã xác định ở bước 1:
-- Chỗ nào dùng một từ chưa được giải thích?
-- Bước nào nhảy cóc?
-- Đoạn nào nghe ba câu liền mà không biết để làm gì?
+**Logic, dễ hiểu, không chán.** `soat_mach.py` đạt, rồi cho người nghe thử theo mục 5 của `mach-va-nguon.md`. Ghi lại họ hiểu câu hỏi lớn là gì, chán ở đâu, làm đúng mấy bài tập, và mình đã sửa gì.
+
+**Nguồn.** `soat_mach.py --mang` không còn lỗi. Mọi câu nêu số liệu, định lý, "nghiên cứu cho thấy" đều chỉ được tới chương, trang của một nguồn đã mở ra đọc.
+
+**Phát âm.** `phat_am.py` báo đạt. Đọc lướt `phat-am.json`: phiên âm chọn đúng nghĩa của từ trong bài chưa, vần Việt có khớp phiên âm không?
 
 **Hình.** Mở ảnh từng cảnh:
 - Có chữ nào chạm nét, nằm trên hình, tràn khung?
@@ -26,6 +27,7 @@ Hai lượt: trước khi tạo giọng (nội dung, hình), và trước khi b�
 - Dòng "TIẾNG KHỚP HÌNH": mọi cảnh khớp. Cảnh bị nghi thì so chữ máy nghe được với lời giảng.
 - `bao-cao.txt`: hết lỗi, hoặc lỗi còn lại có lý do cụ thể.
 - `kiem_video.py`: Full HD, có tiếng, có chương, mục lục khớp, không có đoạn câm dài ngoài ý muốn.
+- Thuật ngữ nhắc nhiều nhất: liệt kê kèm mốc thời gian, nhờ người dùng nghe thử, vì máy không biết phát âm có đúng không.
 - Mục "nghe lại" của giọng: câu nào sai thật thì sửa cách đọc rồi dựng lại phần đó.
 - Bài trong một loạt: tên phần, ký hiệu, lời hẹn "bài sau sẽ nói" khớp với các bài khác.
 

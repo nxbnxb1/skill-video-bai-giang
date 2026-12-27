@@ -3,7 +3,7 @@ Bài ghi kèm "=lượt giọng" thì dùng giọng có sẵn; "b05+lượt gi�
 Kết quả trong thư mục dự án: video/, muc-luc/, và .tam/kt3/<bài>/ (ảnh từng câu, báo cáo hình, báo cáo tiếng). Bài nào hỏng thì in dòng "HỎNG bNN: ...", các bài khác vẫn lấy về."""
 from day_len import *
 import shutil
-theo = "--theo" in sys.argv; a = [x for x in sys.argv[1:] if x != "--theo"]; ten = f"{TT}-{a[0]}"; V = dict((x.split("+")[0].split("=") + [""])[:2] for x in a[1:]); CU = dict(x.split("+") for x in a[1:] if "+" in x); bai = list(V); W = DU_AN
+theo = "--theo" in sys.argv; a = [x for x in sys.argv[1:] if x not in ("--theo", "--bo-qua-soat")]; ten = f"{TT}-{a[0]}"; V = dict((x.split("+")[0].split("=") + [""])[:2] for x in a[1:]); CU = dict(x.split("+") for x in a[1:] if "+" in x); bai = list(V); W = DU_AN
 CHAY = r'''import threading, queue, re, traceback
 CO, CAN, CU = @CO@, @CAN@, @CU@; HANG, HONG, BC = queue.Queue(), {}, []; [HANG.put(b) for b in CO]
 for d in ("video", "kt", "moc", "giong"): os.makedirs(G + "/" + d, exist_ok=True)
@@ -93,5 +93,6 @@ def nhan(D):
 
 
 if __name__ == "__main__":
+    if not theo: soat_truoc([b for b in bai if not V[b]])
     ma = ma_cu(ten) if theo else day(ten, [O_CHUNG, O_MOI_TRUONG, o_ma(bai), CHAY], [MT] + sorted({f"{TK}/{TT}-{v}" for v in list(V.values()) + list(CU.values()) if v}), gpu=not all(V.values()), nho_gpu=False, cho=300)
     D = f"{S}/ra/{ten}"; lay(ten, ma, D, r"^(video/.*|kiem-tra\.zip|hong\.json|moc/bao-cao\.txt)$", han=6 * 3600, nhip=20); nhan(D)
