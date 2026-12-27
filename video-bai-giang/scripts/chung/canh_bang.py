@@ -135,16 +135,18 @@ class S(Canh):
         self.hinh_.append(m); a = [hoat or Create(m)]; self.net_[tr] += [m.point_from_proportion(q) for q in np.linspace(0, 1, 60)] if hoat is None else [d for d, _ in diem]
         if ma: self.vat[ma] = m
         for q in self.nhan_[tr]:                                      # nét mới đè lên nhãn cũ thì dời nhãn cũ đi
-            if hasattr(q, "diem_") and self.phat(q, q.get_center(), tr, q) >= 3: a.append(q.animate.move_to(self.cho_trong(q, q.diem_, tr)))
+            if hasattr(q, "diem_") and self.phat(q, q.get_center(), tr, q) >= 3: q.dich_ = self.cho_trong(q, q.diem_, tr); a.append(q.animate.move_to(q.dich_))          # ghi chỗ sắp tới để nhãn khác tránh
         if s:
             t = chu(s, co=34, mau=sam(mau)); t.diem_ = diem; t.move_to(self.cho_trong(t, diem, tr)); self.nhan_[tr].append(t); self.hinh_.append(t); a.append(FadeIn(t))
             if ma: self.vat[ma + "_nhan"] = t
         self.play(*a, run_time=.8 if hoat is None else .45)
+        for q in self.nhan_[tr]: q.dich_ = None
 
     def phat(self, t, c, tr, tru=None):
         """Điểm phạt khi đặt nhãn t ở tâm c: số điểm đường nét nằm trong khung chữ, đè nhãn khác, tràn ô hình."""
+        o = lambda q: q.get_center() if getattr(q, "dich_", None) is None else q.dich_
         N = np.array([q[:2] for q in self.net_[tr]]); w2, h2 = t.width / 2 + .08, t.height / 2 + .07
-        f = 3 * int(((abs(N[:, 0] - c[0]) < w2) & (abs(N[:, 1] - c[1]) < h2)).sum()) + 40 * sum(abs(c[0] - q.get_center()[0]) < w2 + q.width / 2 and abs(c[1] - q.get_center()[1]) < h2 + q.height / 2 for q in self.nhan_[tr] if q is not tru)
+        f = 3 * int(((abs(N[:, 0] - c[0]) < w2) & (abs(N[:, 1] - c[1]) < h2)).sum()) + 40 * sum(abs(c[0] - o(q)[0]) < w2 + q.width / 2 and abs(c[1] - o(q)[1]) < h2 + q.height / 2 for q in self.nhan_[tr] if q is not tru)
         return f + 200 * bool(c[0] - w2 < self.o.x0 - .1 or c[0] + w2 > TOAN.x1 + .15 or c[1] + h2 > TOAN.y1 + .1 or c[1] - h2 < TOAN.y0 - .05)
 
     def cho_trong(self, t, diem, tr):
